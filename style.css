@@ -1,0 +1,104 @@
+/* Body Layout */
+body {
+  background: #121212;
+  color: #e5e5e5;
+  font-family: Arial, Helvetica, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;   /* centers horizontally */
+  justify-content: center;
+  min-height: 100vh;
+  margin: 0;
+  gap: 20px;             /* space between chat and input bar */
+}
+
+/* Chat Container */
+#chat-container {
+  width: 90%;
+  max-width: 720px;
+  height: 70vh;
+  background: #1e1e1e;
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 15px;
+  overflow-y: auto;
+  box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+/* Centered Input Bar */
+#input-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 90%;
+  max-width: 720px;  /* wider like ChatGPT */
+  gap: 10px;
+}
+
+/* Typing Field */
+#user-input {
+  flex: 1;
+  padding: 14px 18px;
+  border: 1px solid #333;
+  border-radius: 20px;
+  background: #2a2a2a;
+  color: #e5e5e5;
+  font-size: 16px;
+  outline: none;
+}
+#user-input::placeholder {
+  color: #888;
+}
+
+/* Send Button */
+#send-btn {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 20px;
+  background: #2563eb;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.1s ease;
+}
+#send-btn:hover {
+  background: #1d4ed8;
+}
+#send-btn:active {
+  transform: scale(0.97);
+}
+
+/* Shared message style */
+.user, .bot {
+  max-width: 75%;
+  padding: 10px 14px;
+  margin: 8px;
+  border-radius: 14px;
+  font-size: 16px;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+/* Bot replies on LEFT */
+.bot {
+  background: #2a2a2a;       /* dark gray bubble */
+  color: #e5e5e5;
+  align-self: flex-start;    /* 👈 left side */
+  border-top-left-radius: 4px;
+}
+
+/* User messages on RIGHT */
+.user {
+  background: #2563eb;       /* blue bubble */
+  color: #fff;
+  align-self: flex-end;      /* 👉 right side */
+  border-top-right-radius: 4px;
+}
+
+/* Make sure chat container supports alignment */
+#chat-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;   /* default left for bot */
+  padding: 15px;
+}
